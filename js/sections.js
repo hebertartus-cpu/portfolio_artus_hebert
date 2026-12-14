@@ -241,6 +241,7 @@ const lumi = h => {
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 };
 renderSkills = function () {
+  if (typeof ICONS === 'undefined') return; // icônes pas encore chargées : loadIcons() relancera le rendu
   const lv = n => tr(n < 40 ? 'Notions' : n < 60 ? 'Intermédiaire' : n < 80 ? 'Solide' : 'Avancé');
   let n = 0;
   $('sgrid').innerHTML = SK2.map(

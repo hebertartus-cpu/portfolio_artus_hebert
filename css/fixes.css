@@ -1,0 +1,70 @@
+/* Correctifs : flash de l'intro, responsive, compatibilité (chargé en dernier) */
+
+/* Pas de flash au chargement : l'intro est visible dès le premier affichage,
+   le JS prend ensuite le relais (il fixe display en ligne). */
+html.pre-intro .intro {
+  display: block;
+}
+html.pre-intro body:not(.ready) :is(.knight, .ground, .combo, .stage, .bar) {
+  display: none;
+}
+
+/* Jamais de défilement horizontal parasite */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Hauteur d'écran fiable sur mobile (barres d'adresse) et zones sûres (encoche) */
+@supports (height: 100dvh) {
+  #v-projets {
+    height: var(--vh, 100dvh);
+  }
+}
+header {
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+  padding-right: max(14px, env(safe-area-inset-right, 0px));
+}
+.bar {
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+
+/* Écrans tactiles : cibles de 44px minimum, pas d'effet de survol bloqué */
+@media (hover: none) {
+  .nav a,
+  .lang,
+  .thmb,
+  .burger,
+  .btn {
+    min-height: 44px;
+  }
+  .glow {
+    display: none;
+  }
+}
+
+/* Petits écrans : le texte long ne déborde pas */
+@media (max-width: 480px) {
+  h1,
+  h2,
+  .h2,
+  .lead,
+  .cform,
+  .cinfo,
+  .tile {
+    overflow-wrap: anywhere;
+  }
+  .btns {
+    flex-wrap: wrap;
+  }
+  .cgrid {
+    grid-template-columns: 1fr;
+  }
+}

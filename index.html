@@ -2,6 +2,12 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        var h = location.hash.slice(1);
+        if (!h || h === 'accueil') document.documentElement.classList.add('pre-intro', 'noscroll');
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Artus Hébert – Développeur web & logiciel | Portfolio</title>
     <meta
@@ -37,30 +43,15 @@
       content="Portfolio d’Artus Hébert, étudiant en BUT Informatique à l’IUT de Nantes : projets (Kotlin, Go, Python, PHP, réseau), compétences et contact. À la recherche d’un stage à Nantes dès le 30 mars."
     />
     <meta name="twitter:image" content="https://artushebert.fr/assets/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Syne:wght@700;800&family=Figtree:wght@400;500;700&family=Black+Ops+One&family=Share+Tech+Mono&family=Audiowide&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Syne:wght@700;800&family=Figtree:wght@400;500;700&family=Karla:wght@400;500;700&family=Black+Ops+One&family=Share+Tech+Mono&family=Audiowide&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/knight.css" />
-    <link rel="stylesheet" href="css/background.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/themes.css" />
-    <link rel="stylesheet" href="css/page.css" />
-    <link rel="stylesheet" href="css/projects.css" />
-    <link rel="stylesheet" href="css/passions.css" />
-    <link rel="stylesheet" href="css/overrides.css" />
-    <link rel="stylesheet" href="css/skills.css" />
-    <link rel="stylesheet" href="css/contact.css" />
-    <link rel="stylesheet" href="css/cards.css" />
-    <link rel="stylesheet" href="css/filters.css" />
-    <link rel="stylesheet" href="css/legal.css" />
-    <link rel="stylesheet" href="css/devices.css" />
-    <link rel="stylesheet" href="css/extras.css" />
-    <link rel="stylesheet" href="css/aube.css" />
+    <link rel="stylesheet" href="css/bundle.min.css?v=30f61295" />
   </head>
-  <body data-view="accueil">
+  <body class="simple" data-view="accueil">
     <div class="vbar" id="vbar" hidden><i aria-hidden="true"></i><span id="vcount"></span></div>
     <div class="aurora"></div>
     <canvas id="ht"></canvas>
@@ -497,30 +488,6 @@
         ></div>
       </div>
     </div>
-    <script src="js/data/projects.js"></script>
-    <script src="js/data/config.js"></script>
-    <script src="js/data/themes.js"></script>
-    <script src="js/data/icons.js"></script>
-    <script src="js/data/skills.js"></script>
-    <script src="js/data/filters.js"></script>
-    <script src="js/data/legal.js"></script>
-    <script src="js/data/passions.js"></script>
-    <script src="js/core.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/quote.js"></script>
-    <script src="js/cards.js"></script>
-    <script src="js/filters.js"></script>
-    <script src="js/deck.js"></script>
-    <script src="js/canvas.js"></script>
-    <script src="js/combat.js"></script>
-    <script src="js/intro-nav.js"></script>
-    <script src="js/theme.js"></script>
-    <script src="js/sections.js"></script>
-    <script src="js/contact.js"></script>
-    <script src="js/cv.js"></script>
-    <script src="js/visits.js"></script>
-    <script src="js/legal.js"></script>
-    <script src="js/project-detail.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/bundle.min.js?v=f803575b"></script>
   </body>
 </html>

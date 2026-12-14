@@ -7,8 +7,8 @@ if len(sys.argv) != 2 or not sys.argv[1].startswith("http"):
     sys.exit("Usage : python3 tools/set-site-url.py https://ton-domaine.fr")
 url = sys.argv[1].rstrip("/")
 root = pathlib.Path(__file__).resolve().parent.parent
-for name in ("index.html",):
+for name in ("index.src.html",):
     p = root / name
     t = p.read_text(encoding="utf-8")
     p.write_text(t.replace("__SITE_URL__", url), encoding="utf-8")
-    print("OK :", name)
+    print("OK :", name, "-> lance ensuite : python3 tools/build.py")

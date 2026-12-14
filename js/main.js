@@ -1,8 +1,15 @@
 // Initialisation et branchement des évènements
+// Les icônes (45 Ko) ne bloquent pas le premier affichage : chargées juste après
+function loadIcons() {
+  const s = document.createElement('script');
+  s.src = 'js/data/icons.js';
+  s.onload = () => renderSkills();
+  document.head.appendChild(s);
+}
 function boot2() {
   setMeText();
   renderPassions();
-  renderSkills();
+  loadIcons();
   buildPhotos();
   const io = new IntersectionObserver(
     es =>
@@ -186,3 +193,4 @@ accent(1);
 requestAnimationFrame(frame);
 boot();
 boot2();
+document.body.classList.add('ready');

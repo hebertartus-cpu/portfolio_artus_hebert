@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        var h = location.hash.slice(1);
+        if (!h || h === 'accueil') document.documentElement.classList.add('pre-intro', 'noscroll');
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Artus Hébert – Développeur web & logiciel | Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio d’Artus Hébert, étudiant en BUT Informatique à l’IUT de Nantes : projets (Kotlin, Go, Python, PHP, réseau), compétences et contact. À la recherche d’un stage à Nantes dès le 30 mars."
+    />
+    <meta name="author" content="Artus Hébert" />
+    <meta name="theme-color" content="#06151a" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <!-- Aperçu quand le lien est partagé (LinkedIn, Discord, WhatsApp…) : remplace https://artushebert.fr avec tools/set-site-url.py -->
+    <link rel="canonical" href="https://artushebert.fr/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Artus Hébert – Portfolio" />
+    <meta property="og:title" content="Artus Hébert – Développeur web & logiciel" />
+    <meta
+      property="og:description"
+      content="Portfolio d’Artus Hébert, étudiant en BUT Informatique à l’IUT de Nantes : projets (Kotlin, Go, Python, PHP, réseau), compétences et contact. À la recherche d’un stage à Nantes dès le 30 mars."
+    />
+    <meta property="og:url" content="https://artushebert.fr/" />
+    <meta property="og:image" content="https://artushebert.fr/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Artus Hébert, développeur web et logiciel – portfolio" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Artus Hébert – Développeur web & logiciel" />
+    <meta
+      name="twitter:description"
+      content="Portfolio d’Artus Hébert, étudiant en BUT Informatique à l’IUT de Nantes : projets (Kotlin, Go, Python, PHP, réseau), compétences et contact. À la recherche d’un stage à Nantes dès le 30 mars."
+    />
+    <meta name="twitter:image" content="https://artushebert.fr/assets/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Syne:wght@700;800&family=Figtree:wght@400;500;700&family=Karla:wght@400;500;700&family=Black+Ops+One&family=Share+Tech+Mono&family=Audiowide&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/knight.css" />
+    <link rel="stylesheet" href="css/background.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/page.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/passions.css" />
+    <link rel="stylesheet" href="css/overrides.css" />
+    <link rel="stylesheet" href="css/skills.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+    <link rel="stylesheet" href="css/cards.css" />
+    <link rel="stylesheet" href="css/filters.css" />
+    <link rel="stylesheet" href="css/legal.css" />
+    <link rel="stylesheet" href="css/devices.css" />
+    <link rel="stylesheet" href="css/extras.css" />
+    <link rel="stylesheet" href="css/aube.css" />
+    <link rel="stylesheet" href="css/fixes.css" />
+  </head>
+  <body class="simple" data-view="accueil">
+    <div class="vbar" id="vbar" hidden><i aria-hidden="true"></i><span id="vcount"></span></div>
+    <div class="aurora"></div>
+    <canvas id="ht"></canvas>
+    <div class="grain"></div>
+    <div class="glow" id="glow"></div>
+    <div class="ghost pv" id="ghost" aria-hidden="true"></div>
+    <header>
+      <a class="logo" href="#accueil" data-go="accueil">Artus<i></i></a>
+      <nav class="nav" id="nav" aria-label="Navigation">
+        <span class="ind" id="ind"></span
+        ><a href="#accueil" data-go="accueil" class="on" style="--n: 0" data-en="Home">Accueil</a
+        ><a href="#projets" data-go="projets" style="--n: 1" data-en="Projects">Projets</a
+        ><a href="#competences" data-go="competences" style="--n: 2" data-en="Skills">Compétences</a
+        ><a href="#passions" data-go="passions" style="--n: 3" data-en="Passions">Passions</a
+        ><a href="#contact" data-go="contact" style="--n: 4" data-en="Contact">Contact</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <b></b><b></b>
+      </button>
+      <button class="lang" id="lang" type="button" aria-label="Switch the site to English">
+        EN
+      </button>
+      <div class="thm" id="thm">
+        <button
+          class="thmb"
+          id="thmb"
+          aria-label="Changer de décor"
+          data-en-aria-label="Change background"
+          aria-expanded="false"
+        >
+          <span></span>
+        </button>
+        <div class="thmp" id="thmp" role="menu"></div>
+      </div>
+      <button class="mode pv" id="mode">Mode simple</button>
+      <button
+        class="mode pv"
+        id="fbtn"
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="fpan"
+      >
+        Filtres
+      </button>
+    </header>
+    <div class="ground pv"></div>
+    <div class="knight pv" id="kn" aria-hidden="true">
+      <div class="say pop" id="say">Coupe-le !</div>
+      <svg viewBox="0 0 150 150">
+        <g class="idle">
+          <rect x="46" y="126" width="11" height="20" rx="4" fill="#15171c" />
+          <rect x="70" y="126" width="11" height="20" rx="4" fill="#15171c" />
+          <path d="M36 128Q38 84 62 78Q86 84 90 128Q62 138 36 128Z" fill="#15171c" />
+          <path class="tail" d="M46 88Q24 90 12 106Q30 98 46 98Z" fill="var(--a)" />
+          <path d="M44 82Q62 92 80 82L80 92Q62 102 44 92Z" fill="var(--a)" />
+          <path
+            d="M42 34L36 10L56 26Z"
+            fill="#f7f6f0"
+            stroke="#15171c"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M84 34L90 10L70 26Z"
+            fill="#f7f6f0"
+            stroke="#15171c"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <ellipse
+            cx="63"
+            cy="52"
+            rx="25"
+            ry="29"
+            fill="#f7f6f0"
+            stroke="#15171c"
+            stroke-width="3"
+          />
+          <path d="M48 52Q56 45 60 57Q52 59 48 52Z" fill="#15171c" />
+          <path d="M78 52Q70 45 66 57Q74 59 78 52Z" fill="#15171c" />
+          <path
+            d="M63 24L60 34L65 41"
+            stroke="#15171c"
+            stroke-width="2"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <g id="arm">
+            <rect x="78" y="94" width="20" height="9" rx="4" fill="#15171c" />
+            <rect x="96" y="86" width="5" height="24" rx="2" fill="#15171c" />
+            <path
+              d="M101 96L148 98L101 101Z"
+              fill="#f7f6f0"
+              stroke="#15171c"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </g>
+          <path
+            id="arc"
+            d="M96 14Q166 70 100 128"
+            pathLength="100"
+            stroke-dasharray="100"
+            stroke-dashoffset="100"
+            fill="none"
+            stroke="var(--a)"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+        </g>
+      </svg>
+    </div>
+    <div class="combo off pv" id="combo" aria-hidden="true">
+      <svg viewBox="0 0 150 150">
+        <circle
+          cx="75"
+          cy="75"
+          r="64"
+          fill="none"
+          stroke="#15171c"
+          stroke-width="10"
+          opacity=".35"
+        />
+        <circle
+          id="mring"
+          cx="75"
+          cy="75"
+          r="64"
+          fill="none"
+          stroke="#ff6a2b"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-dasharray="402"
+          stroke-dashoffset="402"
+          transform="rotate(-90 75 75)"
+        />
+      </svg>
+      <div class="rk" id="rk">D</div>
+      <div class="rkname" id="rkname"></div>
+      <div class="hits" id="hits"></div>
+    </div>
+    <main class="stage pv" id="stage" aria-label="Mes projets"></main>
+    <section class="view" id="v-accueil" aria-label="Accueil">
+      <p class="kick rv" id="kick" style="--i: 0"></p>
+      <h1 class="name" id="name" aria-label="Artus"></h1>
+      <p class="role rv" id="role" style="--i: 7"></p>
+      <p class="sit rv" id="sit" style="--i: 8"></p>
+      <div class="btns rv" style="--i: 9">
+        <a class="btn pri" data-go="projets" href="#projets" data-en="View my projects"
+          >Voir mes projets</a
+        ><a class="btn" data-go="contact" href="#contact" data-en="Contact me">Me contacter</a
+        ><a class="btn cv" id="cv" href="assets/CV_Artus_Hebert.pdf" download
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" /></svg
+          ><span data-en="Download my CV">Télécharger mon CV</span></a
+        >
+      </div>
+      <button class="replay rv" id="replay" style="--i: 10" data-en="Replay the intro">
+        Revoir l’intro
+      </button>
+      <div class="marq" aria-hidden="true"><span id="mq"></span></div>
+    </section>
+    <section class="view" id="v-passions" aria-label="Passions">
+      <h2 class="h2 rv" style="--i: 0">Ce qui me <em>fait vibrer.</em></h2>
+      <div class="tiles">
+        <div class="tile rv" style="--i: 2">
+          <b>Jeux vidéo et esport</b
+          ><span
+            >Les jeux qui demandent de la précision et du style. Ce portfolio en est la
+            preuve.</span
+          >
+        </div>
+        <div class="tile rv" style="--i: 4">
+          <b>Cybersécurité</b
+          ><span>Comprendre comment les systèmes tiennent, et comment on les protège.</span>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="v-contact" aria-label="Contact">
+      <h2 class="h2 rv" style="--i: 0" data-en="Let’s <em>talk.</em>">
+        Parlons <em>ensemble.</em>
+      </h2>
+      <div class="cgrid">
+        <div class="cinfo">
+          <p class="cavail rv" style="--i: 1">
+            <i aria-hidden="true"></i
+            ><span data-en="Available for an internship · Nantes · from March 30"
+              >Disponible pour un stage · Nantes · dès le 30 mars</span
+            >
+          </p>
+          <p
+            class="lead rv"
+            style="--i: 2"
+            data-en="I am looking for a computing internship in Nantes. If my work speaks to you, write to me: a single message is enough to get started."
+          >
+            Je cherche un stage en informatique à Nantes. Si mon travail te parle, écris-moi : un
+            message suffit pour commencer.
+          </p>
+          <p class="cwhy rv" style="--i: 3" data-en="I’m writing to you about…">
+            Je t’écris à propos de…
+          </p>
+          <div class="cchips rv" style="--i: 3">
+            <button
+              type="button"
+              class="cchip"
+              data-t="Bonjour Artus, je vous contacte au sujet d’un stage. "
+              data-t-en="Hello Artus, I’m contacting you about an internship. "
+              data-en="An internship"
+            >
+              Un stage
+            </button>
+            <button
+              type="button"
+              class="cchip"
+              data-t="Bonjour Artus, j’ai un projet dont j’aimerais discuter avec vous. "
+              data-t-en="Hello Artus, I have a project I’d like to discuss with you. "
+              data-en="A project"
+            >
+              Un projet
+            </button>
+            <button
+              type="button"
+              class="cchip"
+              data-t="Bonjour Artus, j’ai une question : "
+              data-t-en="Hello Artus, I have a question: "
+              data-en="A question"
+            >
+              Une question
+            </button>
+          </div>
+          <div class="socials rv" style="--i: 4">
+            <a class="soc li" data-k="linkedin" href="#contact"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                /></svg
+              ><span><b>LinkedIn</b><small>Artus Hébert</small></span
+              ><i aria-hidden="true">↗</i></a
+            >
+            <a class="soc gh" data-k="github" href="#contact"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                /></svg
+              ><span><b>GitHub</b><small>hebertartus-cpu</small></span
+              ><i aria-hidden="true">↗</i></a
+            >
+          </div>
+        </div>
+        <form class="cform rv" id="cform" style="--i: 3" novalidate>
+          <div class="chead">
+            <span class="cicon"
+              ><svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 8 8 6 8-6" /></svg
+            ></span>
+            <div>
+              <b data-en="Write to me">Écris-moi</b
+              ><small data-en="Your email and your message, that’s all."
+                >Ton email et ton message, c’est tout.</small
+              >
+            </div>
+          </div>
+          <label for="cmail" data-en="Your email">Ton email</label>
+          <div class="cfield">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 8 8 6 8-6" /></svg
+            ><input
+              id="cmail"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="toi@exemple.fr"
+              data-en-placeholder="you@example.com"
+              maxlength="254"
+              required
+            />
+          </div>
+          <label for="cmsg" data-en="Your message">Ton message</label>
+          <div class="cfield area">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 5h16v11H9l-5 4z" /></svg
+            ><textarea
+              id="cmsg"
+              name="message"
+              rows="5"
+              placeholder="Dis-moi ce que tu as en tête…"
+              data-en-placeholder="Tell me what’s on your mind…"
+              minlength="5"
+              maxlength="2000"
+              required
+            ></textarea
+            ><span class="ccount" id="ccount">0 / 2000</span>
+          </div>
+          <input
+            class="hp"
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+          <div class="crow">
+            <button class="btn pri csend" type="submit" id="csend">
+              <span data-en="Send message">Envoyer le message</span
+              ><svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
+              </svg>
+            </button>
+            <p class="cstat" id="cstat" role="status" aria-live="polite"></p>
+          </div>
+          <p
+            class="cnote"
+            data-en="By sending this message, you agree that your email and message are used to reply to you. <a href='#mentions'>Privacy policy</a>."
+          >
+            En envoyant ce message, tu acceptes que ton email et ton message servent à te répondre.
+            <a href="#mentions">Politique de confidentialité</a>.
+          </p>
+          <div class="cdone" id="cdone" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="m7.5 12.5 3 3 6-7" /></svg
+            ><b data-en="Message sent!">Message envoyé !</b
+            ><small data-en="Thanks, I’ll reply soon.">Merci, je te réponds vite.</small>
+          </div>
+        </form>
+      </div>
+      <p class="lgl rv" style="--i: 6">
+        <a href="#mentions" data-en="Legal notice &amp; privacy"
+          >Mentions légales &amp; confidentialité</a
+        ><span> · © 2026 Artus Hébert</span>
+      </p>
+    </section>
+    <div class="curtain" id="curtain" aria-hidden="true"><b></b></div>
+    <div class="intro" id="intro" aria-label="Introduction">
+      <div class="sh sh1"></div>
+      <div class="sh sh2"></div>
+      <div class="ban b1" id="b1"></div>
+      <div class="ban b2" id="b2"></div>
+      <p class="introhint" id="ih" data-en="Try clicking a number.">
+        Essaie de cliquer sur un chiffre.
+      </p>
+      <button class="mode skip" id="skip" data-en="Skip intro">Passer l’intro</button>
+    </div>
+    <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Citation" hidden>
+      <div class="pcard">
+        <div class="pq">“</div>
+        <p id="pt"></p>
+        <div class="ptog" role="group" aria-label="Version de la citation">
+          <button type="button" id="pc" aria-pressed="true" data-en="Encrypted version">
+            Version cryptée</button
+          ><button type="button" id="pn" aria-pressed="false" data-en="Plain version">
+            Version normale
+          </button>
+        </div>
+        <cite>Stephen Hawking</cite><button class="mode" id="px" data-en="Close">Fermer</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <canvas id="fx"></canvas>
+    <div class="flash" id="flash"></div>
+    <div class="wasted" id="wasted" role="dialog" aria-label="Wasted">
+      <div class="wband"><div class="wtxt">WASTED</div></div>
+      <button class="mode big" id="back" data-en="Back to simple mode">
+        Revenir au mode simple
+      </button>
+    </div>
+    <div class="bar pv">
+      <p class="hint" id="hint">
+        Maintiens le clic et traverse le projet d’un trait pour le trancher. Au clavier : Entrée. Un
+        simple clic ouvre son détail.
+      </p>
+      <div class="row">
+        <a id="cta" href="#" data-en="Open the project">Ouvrir le projet</a>
+        <div
+          class="dots"
+          id="dots"
+          role="tablist"
+          aria-label="Choisir un projet"
+          data-en-aria-label="Choose a project"
+        ></div>
+      </div>
+    </div>
+    <script src="js/data/projects.js"></script>
+    <script src="js/data/config.js"></script>
+    <script src="js/data/themes.js"></script>
+    <script src="js/data/skills.js"></script>
+    <script src="js/data/filters.js"></script>
+    <script src="js/data/legal.js"></script>
+    <script src="js/data/passions.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/quote.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/deck.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/intro-nav.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/sections.js"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/cv.js"></script>
+    <script src="js/visits.js"></script>
+    <script src="js/legal.js"></script>
+    <script src="js/project-detail.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

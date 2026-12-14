@@ -25,8 +25,9 @@ function frame(now) {
     const p = net[i],
       dx = p.x - mouse.x,
       dy = p.y - mouse.y,
-      d = Math.hypot(dx, dy);
-    if (d < 150) {
+      d2 = dx * dx + dy * dy;
+    if (d2 < 22500) {
+      const d = Math.sqrt(d2) || 1;
       p.vx += (dx / d) * 0.35;
       p.vy += (dy / d) * 0.35;
     }
@@ -46,8 +47,11 @@ function frame(now) {
     hx.fill();
     for (let j = i - 1; j >= 0; j--) {
       const q = net[j],
-        e = Math.hypot(p.x - q.x, p.y - q.y);
-      if (e < 115) {
+        ex = p.x - q.x,
+        ey = p.y - q.y,
+        e2 = ex * ex + ey * ey;
+      if (e2 < 13225) {
+        const e = Math.sqrt(e2);
         hx.strokeStyle = `rgba(${c},${(1 - e / 115) * 0.22})`;
         hx.lineWidth = 1;
         hx.beginPath();
@@ -192,7 +196,9 @@ setInterval(() => {
   }
 }, 1000);
 addEventListener('resize', size);
-const net = Array.from({ length: calm ? 20 : 85 }, () => ({
+const lowEnd =
+    (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4 || innerWidth < 720,
+  net = Array.from({ length: calm ? 20 : lowEnd ? 50 : 85 }, () => ({
   x: Math.random() * innerWidth,
   y: Math.random() * innerHeight,
   vx: (Math.random() - 0.5) * 0.4,
