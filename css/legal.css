@@ -1,0 +1,70 @@
+/* Mentions légales, note de consentement, pied de page */
+.cnote {
+  margin: 8px 0 0;
+  color: #9fb3b3;
+  font:
+    500 12.5px/1.45 Figtree,
+    sans-serif;
+}
+.cnote a,
+.lgl a {
+  color: var(--a);
+  text-underline-offset: 3px;
+}
+.lgl {
+  margin: 34px 0 0;
+  color: #9fb3b3;
+  font:
+    500 13px/1.5 Figtree,
+    sans-serif;
+}
+.lgl a {
+  color: inherit;
+}
+.lgl a:hover {
+  color: var(--a);
+}
+.pl .pl-h2 {
+  margin: 46px 0 4px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, var(--a) 35%, transparent);
+  font:
+    800 clamp(28px, 4.4vw, 46px)/1.05 Syne,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.pl .pj-p a,
+.pl .pj-note a,
+.pl .pj-table a {
+  color: var(--a);
+  text-underline-offset: 3px;
+}
+.pl .pj-table td {
+  min-width: 120px;
+}
+@media (min-width: 1400px) {
+  #v-contact .lgl {
+    width: 100%;
+    max-width: 1240px;
+  }
+}
+@media (min-width: 1700px) {
+  #v-contact .lgl {
+    max-width: 1500px;
+    font-size: 15px;
+  }
+  .cnote {
+    font-size: 14px;
+  }
+}
+@media (min-width: 2200px) {
+  #v-contact .lgl {
+    max-width: 1900px;
+  }
+}
+:root[data-theme='aube'] :is(.cnote, .lgl) {
+  color: #5b6478;
+}
+:root[data-theme='aube'] .pl .pl-h2 {
+  border-top-color: rgba(31, 42, 68, 0.16);
+}

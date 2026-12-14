@@ -1,0 +1,143 @@
+/* Page unique et échelle typographique */
+/* page unique */
+html {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+html.noscroll,
+html.noscroll body {
+  overflow: hidden;
+}
+.view {
+  position: relative;
+  inset: auto;
+  display: flex;
+  overflow: visible;
+  min-height: var(--vh, 100vh);
+}
+#v-accueil {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  column-gap: clamp(24px, 5vw, 72px);
+  align-content: center;
+}
+#v-accueil > * {
+  grid-column: 1;
+}
+#v-accueil > .frame {
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  align-self: center;
+}
+.marq {
+  position: absolute;
+}
+.name {
+  flex-wrap: nowrap;
+}
+#v-projets {
+  position: relative;
+  z-index: 6;
+  height: var(--vh, 100vh);
+  overflow: hidden;
+}
+#v-projets :is(.stage, .ground, .knight, .combo, .bar, .ghost, #fx, #mode) {
+  position: absolute;
+}
+.stage {
+  touch-action: pan-y;
+}
+.card.on {
+  touch-action: none;
+}
+/* échelle typographique */
+:root {
+  --t-xs: 12px;
+  --t-s: 14px;
+  --t-m: 16px;
+  --t-l: clamp(17px, 2vw, 20px);
+  --t-h3: 20px;
+  --t-h2: clamp(34px, 6.4vw, 64px);
+  --t-h1: clamp(60px, 10vw, 150px);
+  --t-role: clamp(20px, 3vw, 30px);
+}
+.name {
+  font-size: var(--t-h1);
+}
+.h2 {
+  font-size: var(--t-h2);
+}
+.role {
+  font-size: var(--t-role);
+}
+.kick {
+  font-size: var(--t-m);
+}
+.sit,
+.lead {
+  font-size: var(--t-l);
+}
+.tile b,
+.card h3,
+.ach b {
+  font-size: var(--t-h3);
+}
+.tile span,
+.card p,
+.ach span,
+.nav a,
+.say,
+.mode,
+.replay,
+.topt {
+  font-size: var(--t-s);
+}
+.hint,
+.tags span,
+.st,
+.chips span {
+  font-size: var(--t-xs);
+}
+.btn,
+#cta {
+  font-size: var(--t-m);
+}
+a.logo {
+  font-size: 22px;
+}
+:root[data-theme='neon'] .name {
+  font-size: min(var(--t-h1), 8.2vw);
+}
+@media (max-width: 820px) {
+  #v-accueil {
+    grid-template-columns: 1fr;
+  }
+  #v-accueil > .frame {
+    grid-column: 1;
+    grid-row: auto;
+    order: -1;
+    max-width: 230px;
+    margin: 0 0 18px;
+  }
+  :root[data-theme='neon'] .name {
+    font-size: min(var(--t-h1), 17vw);
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --t-xs: 11px;
+    --t-s: 13px;
+    --t-m: 15px;
+    --t-l: 16px;
+    --t-h3: 18px;
+    --t-h2: clamp(30px, 9vw, 44px);
+    --t-h1: clamp(52px, 19vw, 96px);
+  }
+}

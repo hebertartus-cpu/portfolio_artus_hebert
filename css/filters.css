@@ -1,0 +1,183 @@
+/* Filtres des projets */
+#fbtn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 70px + var(--vb, 0px));
+  left: calc(clamp(14px, 4vw, 44px) + var(--mw, 128px));
+  z-index: 12;
+  margin: 0;
+}
+#fbtn .fin {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#fbtn svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+#fbtn .fb {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--a);
+  color: #06151a;
+  font:
+    800 11px/1 Syne,
+    sans-serif;
+}
+#fbtn .fb:empty {
+  display: none;
+}
+.fpan {
+  position: fixed;
+  z-index: 30;
+  top: calc(env(safe-area-inset-top, 0px) + 112px + var(--vb, 0px));
+  left: clamp(14px, 4vw, 44px);
+  width: min(460px, calc(100vw - 28px));
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--a) 50%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--bg0, #06151a) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.65);
+  color: #eef3ee;
+}
+.fpan[hidden] {
+  display: none;
+}
+.fh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.fh b {
+  font:
+    800 18px Syne,
+    sans-serif;
+}
+.fclear {
+  border: 0;
+  background: transparent;
+  color: var(--a);
+  font:
+    700 13px Figtree,
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.fclear:disabled {
+  opacity: 0.35;
+  cursor: default;
+  text-decoration: none;
+}
+.fnote {
+  margin: 0 0 4px;
+  color: #9fb3b3;
+  font:
+    500 13px/1.4 Figtree,
+    sans-serif;
+}
+.fpan h4 {
+  margin: 16px 0 8px;
+  font:
+    800 12px Syne,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--a);
+}
+.fchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid color-mix(in srgb, var(--a) 50%, transparent);
+  border-radius: 99px;
+  background: transparent;
+  color: #eef3ee;
+  font:
+    700 14px Figtree,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.fchip small {
+  opacity: 0.65;
+  font:
+    600 12px Figtree,
+    sans-serif;
+}
+.fchip:hover:not(:disabled),
+.fchip:focus-visible {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--a) 22%, transparent);
+  outline: 0;
+}
+.fchip.on {
+  background: var(--a);
+  color: #06151a;
+  border-color: transparent;
+}
+.fchip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.fgo {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  border: 0;
+}
+@media (max-width: 720px) {
+  .fpan {
+    right: 14px;
+    width: auto;
+  }
+}
+:root[data-theme='matrix'] :is(.fpan, .fchip, .fgo) {
+  border-radius: 8px;
+}
+:root[data-theme='aube'] .fpan {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1f2a44;
+  border: 1px solid rgba(31, 42, 68, 0.12);
+  box-shadow: 0 30px 60px -24px rgba(31, 42, 68, 0.4);
+}
+:root[data-theme='aube'] .fnote,
+:root[data-theme='aube'] .fchip small {
+  color: #5b6478;
+}
+:root[data-theme='aube'] .fchip {
+  color: #1f2a44;
+  border-color: rgba(31, 42, 68, 0.2);
+}
+:root[data-theme='aube'] .fchip.on {
+  background: var(--a);
+  color: #fff;
+}
+:root[data-theme='aube'] #fbtn .fb {
+  color: #fff;
+}
+#v-projets #fbtn {
+  position: absolute;
+}

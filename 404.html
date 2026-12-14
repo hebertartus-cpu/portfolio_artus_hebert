@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 – Page introuvable | Artus Hébert</title>
+    <meta name="theme-color" content="#06151a" />
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #06151a;
+        color: #eef3ee;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow: hidden;
+        position: relative;
+      }
+      body::before,
+      body::after {
+        content: '';
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.55;
+        z-index: 0;
+      }
+      body::before {
+        width: 60vmax;
+        height: 60vmax;
+        left: -20vmax;
+        top: -20vmax;
+        background: #ffb703;
+        animation: d1 14s ease-in-out infinite alternate;
+      }
+      body::after {
+        width: 55vmax;
+        height: 55vmax;
+        right: -18vmax;
+        bottom: -22vmax;
+        background: #ff5d8f;
+        opacity: 0.4;
+        animation: d2 17s ease-in-out infinite alternate;
+      }
+      @keyframes d1 {
+        to {
+          transform: translate(8vmax, 6vmax);
+        }
+      }
+      @keyframes d2 {
+        to {
+          transform: translate(-8vmax, -5vmax);
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 620px;
+        text-align: center;
+      }
+      .code {
+        font-size: clamp(110px, 28vw, 230px);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        background: linear-gradient(120deg, #ffb703, #ff5d8f);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: fl 4s ease-in-out infinite;
+      }
+      @keyframes fl {
+        50% {
+          transform: translateY(-10px) rotate(-1.5deg);
+        }
+      }
+      h1 {
+        margin: 18px 0 10px;
+        font-size: clamp(24px, 5vw, 34px);
+      }
+      p {
+        color: #b9cdcd;
+        font-size: clamp(16px, 2.6vw, 19px);
+        line-height: 1.5;
+      }
+      .btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      a.btn {
+        display: inline-block;
+        padding: 13px 24px;
+        border-radius: 99px;
+        border: 1.5px solid #ffb703;
+        color: #eef3ee;
+        text-decoration: none;
+        font-weight: 700;
+        transition:
+          transform 0.25s,
+          background 0.25s,
+          color 0.25s;
+      }
+      a.btn.pri {
+        background: #ffb703;
+        color: #06151a;
+      }
+      a.btn:hover,
+      a.btn:focus-visible {
+        transform: translateY(-3px);
+        background: #ff5d8f;
+        border-color: #ff5d8f;
+        color: #06151a;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="code" aria-hidden="true">404</div>
+      <h1 id="t">Cette page s’est perdue en chemin.</h1>
+      <p id="d">
+        L’adresse demandée n’existe pas ou a été déplacée. Pas de panique : le reste du portfolio,
+        lui, est bien là.
+      </p>
+      <div class="btns">
+        <a class="btn pri" id="b1" href="/">Retour à l’accueil</a
+        ><a class="btn" id="b2" href="/#projets">Voir mes projets</a>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var l = 'fr';
+        try {
+          l =
+            localStorage.getItem('lang') ||
+            ((navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr');
+        } catch (e) {}
+        if (l === 'en') {
+          document.documentElement.lang = 'en';
+          document.title = '404 – Page not found | Artus Hébert';
+          document.getElementById('t').textContent = 'This page got lost on the way.';
+          document.getElementById('d').textContent =
+            'The requested address does not exist or has moved. Don’t panic: the rest of the portfolio is still here.';
+          document.getElementById('b1').textContent = 'Back to home';
+          document.getElementById('b2').textContent = 'See my projects';
+        }
+      })();
+    </script>
+  </body>
+</html>

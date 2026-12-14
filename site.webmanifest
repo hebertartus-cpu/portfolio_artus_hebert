@@ -1,0 +1,13 @@
+{
+  "name": "Artus Hébert – Portfolio",
+  "short_name": "Artus",
+  "description": "Portfolio d'Artus Hébert, développeur web et logiciel",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06151a",
+  "theme_color": "#06151a",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

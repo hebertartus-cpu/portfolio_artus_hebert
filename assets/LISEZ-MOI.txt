@@ -1,0 +1,2 @@
+Dépose ton CV ici sous le nom : CV_Artus_Hebert.pdf
+(le nom se change dans js/data/config.js, constante CV)

@@ -1,0 +1,280 @@
+/* Variables, fond, cartes et scène des projets */
+@property --a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff4f8b;
+}
+@property --b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffd23f;
+}
+:root {
+  --paper: #dde4e1;
+  --sheet: #f7f6f0;
+  --ink: #15171c;
+  --mut: #4d555c;
+  --a: #ff4f8b;
+  --b: #ffd23f;
+  --cw: 310px;
+  --ch: 410px;
+  --gy: 560px;
+  --kx: 20px;
+  transition:
+    --a 0.8s,
+    --b 0.8s;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Karla, system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#ht {
+  z-index: 1;
+}
+#fx {
+  z-index: 9;
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ghost {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 40%;
+  z-index: 3;
+  text-align: center;
+  font:
+    400 clamp(60px, 14vw, 210px)/0.95 'Bowlby One',
+    Impact,
+    sans-serif;
+  white-space: nowrap;
+  color: var(--a);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(-3deg);
+}
+.ghost span {
+  display: inline-block;
+  animation: stamp 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: var(--d);
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--dir, 1) * 90px), -70px) rotate(calc(var(--dir, 1) * 25deg))
+      scale(1.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+header {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px clamp(16px, 4vw, 44px);
+  pointer-events: none;
+}
+.logo {
+  font:
+    400 26px 'Bowlby One',
+    sans-serif;
+  line-height: 1;
+}
+.logo small {
+  display: block;
+  max-width: 260px;
+  margin-top: 8px;
+  font:
+    500 14px/1.3 Karla,
+    sans-serif;
+  color: var(--mut);
+}
+.tag {
+  padding: 8px 12px;
+  border: 2px dashed var(--ink);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(3deg);
+  background: var(--b);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--gy);
+  height: 16px;
+  z-index: 4;
+  border-top: 3px solid var(--ink);
+  background: repeating-linear-gradient(115deg, transparent 0 8px, rgba(21, 23, 28, 0.35) 8px 10px);
+}
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  touch-action: none;
+  cursor: crosshair;
+}
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  height: var(--ch);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.85s cubic-bezier(0.25, 1.25, 0.4, 1),
+    opacity 0.4s,
+    filter 0.4s;
+  will-change: transform;
+}
+.half {
+  pointer-events: none;
+}
+.tilt {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--sheet);
+  box-shadow: 6px 7px 0 var(--ink);
+}
+.tilt::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 84px;
+  height: 26px;
+  margin-left: -42px;
+  background: rgba(255, 210, 63, 0.8);
+  border: 1px solid rgba(21, 23, 28, 0.25);
+  transform: rotate(-4deg) scale(0);
+  transition: transform 0.5s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  z-index: 3;
+}
+.card.on .tilt::before {
+  transform: rotate(-4deg) scale(1);
+}
+.card h3 {
+  margin: 4px 6px 0;
+  font:
+    400 21px/1.1 'Bowlby One',
+    sans-serif;
+}
+.vis {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--sheet);
+  --mis: 1;
+}
+.card.on .vis {
+  --mis: 0;
+}
+.vis::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  background: radial-gradient(circle, var(--ink) 1px, transparent 1.5px) 0 0/7px 7px;
+}
+.sh {
+  position: absolute;
+  mix-blend-mode: multiply;
+  transform: translate(calc(var(--ox) * var(--mis)), calc(var(--oy) * var(--mis))) rotate(var(--r));
+  transition: transform 0.9s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: bob 6s ease-in-out infinite alternate;
+  animation-delay: var(--dl);
+}
+@keyframes bob {
+  to {
+    margin-top: 7px;
+    margin-left: -5px;
+  }
+}
+.s0 {
+  border-radius: 50%;
+}
+.s2 {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.s3 {
+  border-radius: 50%;
+  background: transparent !important;
+  border: 16px solid;
+}
+.s4 {
+  border-radius: 200px 200px 0 0;
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 2px;
+}
+.tags span {
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--sheet);
+}
+.card p {
+  margin: 0 4px 3px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--mut);
+}

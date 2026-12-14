@@ -1,0 +1,414 @@
+/* Petit chevalier, combo et écran WASTED */
+/* le petit chevalier */
+.knight {
+  position: fixed;
+  left: var(--kx);
+  top: calc(var(--gy) - 128px);
+  width: 128px;
+  height: 128px;
+  z-index: 6;
+  pointer-events: none;
+}
+.knight svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.idle {
+  animation: breathe 2.4s ease-in-out infinite alternate;
+  transform-origin: 63px 146px;
+}
+@keyframes breathe {
+  to {
+    transform: scaleY(1.025);
+  }
+}
+#arm {
+  transform: rotate(-28deg);
+  transform-origin: 80px 98px;
+}
+#arc {
+  opacity: 0;
+}
+.tail {
+  transform-origin: 46px 90px;
+  animation: flap 1.2s ease-in-out infinite alternate;
+}
+@keyframes flap {
+  to {
+    transform: rotate(7deg);
+  }
+}
+.knight.swing svg {
+  animation: lunge 0.55s ease-out;
+}
+.knight.swing #arm {
+  animation: swing 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.knight.swing #arc {
+  animation: arc 0.5s ease-out;
+}
+.knight.hop svg {
+  animation: hop 0.45s ease-out;
+}
+@keyframes swing {
+  0% {
+    transform: rotate(-75deg);
+  }
+  30% {
+    transform: rotate(80deg);
+  }
+  100% {
+    transform: rotate(-28deg);
+  }
+}
+@keyframes lunge {
+  30% {
+    transform: translateX(34px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-18px);
+  }
+}
+@keyframes arc {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.say {
+  position: absolute;
+  left: 6px;
+  bottom: calc(100% + 4px);
+  width: max-content;
+  max-width: 230px;
+  padding: 7px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--sheet);
+  font:
+    700 15px/1.2 Karla,
+    sans-serif;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform-origin: 20% 100%;
+}
+.say::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  background: var(--sheet);
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+.say.pop {
+  animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-8deg);
+    opacity: 0;
+  }
+}
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 16px;
+  pointer-events: none;
+}
+.bar > * {
+  pointer-events: auto;
+}
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mut);
+  text-align: center;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+#cta {
+  padding: 10px 24px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: var(--b);
+  color: var(--ink);
+  font:
+    400 15px 'Bowlby One',
+    sans-serif;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+#cta:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.dots {
+  display: flex;
+  gap: 8px;
+}
+.dots button {
+  width: 24px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--sheet);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    width 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background 0.3s;
+}
+.dots button.on {
+  width: 56px;
+  background: var(--a);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.mode {
+  pointer-events: auto;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  background: var(--sheet);
+  color: var(--ink);
+  font:
+    700 13px Karla,
+    sans-serif;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.mode:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.combo {
+  position: fixed;
+  right: clamp(26px, 5vw, 56px);
+  top: calc(env(safe-area-inset-top, 0px) + 112px);
+  z-index: 7;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.combo.off {
+  opacity: 0;
+  transform: scale(0.6) rotate(10deg);
+}
+.combo::before {
+  content: '';
+  position: absolute;
+  inset: -18px -34px;
+  background: #d6221a;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  transform: rotate(-9deg);
+  clip-path: polygon(
+    2% 12%,
+    14% 0,
+    40% 8%,
+    66% 0,
+    92% 10%,
+    100% 36%,
+    96% 62%,
+    100% 88%,
+    70% 100%,
+    44% 92%,
+    18% 100%,
+    0 76%,
+    5% 46%
+  );
+}
+.combo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    400 82px/1 'Black Ops One',
+    Impact,
+    sans-serif;
+  font-style: italic;
+  color: #ffd23f;
+  -webkit-text-stroke: 3px #15171c;
+  paint-order: stroke fill;
+  text-shadow:
+    4px 4px 0 #ff5a1f,
+    7px 7px 0 #15171c;
+  transform: skewX(-10deg) rotate(-6deg);
+}
+.rk.sl {
+  animation: slam 0.4s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+@keyframes slam {
+  from {
+    transform: skewX(-10deg) rotate(-6deg) scale(2.4);
+    opacity: 0;
+  }
+}
+.rkname {
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  bottom: -30px;
+  text-align: center;
+  font:
+    400 17px 'Black Ops One',
+    Impact,
+    sans-serif;
+  font-style: italic;
+  color: #ffd23f;
+  -webkit-text-stroke: 3px #15171c;
+  paint-order: stroke fill;
+  transform: rotate(-6deg);
+}
+.hits {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -34px;
+  text-align: center;
+  font:
+    700 14px Karla,
+    sans-serif;
+  color: #fff;
+  transform: rotate(-6deg);
+}
+body.simple .knight,
+body.simple .ground,
+body.simple .combo {
+  display: none;
+}
+body.simple .stage {
+  perspective: 1500px;
+  cursor: grab;
+}
+@media (max-width: 720px) {
+  .combo {
+    scale: 0.62;
+    transform-origin: 100% 0;
+  }
+}
+.kh {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.kh svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wasted {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: grayscale(0.9) brightness(0.6);
+}
+.wasted.on {
+  display: flex;
+  animation: wfade 1s ease-out both;
+}
+@keyframes wfade {
+  from {
+    opacity: 0;
+  }
+}
+.wband {
+  width: 100%;
+  padding: 10px 0;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.62);
+}
+.wtxt {
+  font:
+    400 clamp(64px, 17vw, 180px)/1 'Bowlby One',
+    Impact,
+    sans-serif;
+  color: #c1181f;
+  letter-spacing: 0.03em;
+  animation: wzoom 3.2s ease-out both;
+}
+@keyframes wzoom {
+  from {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.mode.big {
+  margin: 0;
+  padding: 12px 26px;
+  font-size: 16px;
+}

@@ -1,0 +1,248 @@
+/* Aurore, grain, halo et fond animé */
+/* style de la première version : encre bleu-vert, aurore, accents lumineux */
+:root {
+  --paper: #06151a;
+  --sheet: #0d2429;
+  --ink: #eef3ee;
+  --mut: #8aa3a3;
+  --card: #0d2429;
+  color-scheme: dark;
+}
+html,
+body {
+  background: #06151a;
+  font-family: Figtree, system-ui, sans-serif;
+}
+.aurora {
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      38% 38% at 22% 30%,
+      color-mix(in srgb, var(--a) 38%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(34% 34% at 80% 72%, color-mix(in srgb, var(--a) 26%, #1b6b7a), transparent 70%),
+    radial-gradient(30% 30% at 60% 10%, rgba(80, 200, 190, 0.12), transparent 70%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: rotate(14deg) scale(1.15) translate(2%, -3%);
+  }
+}
+.glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--a) 30%, transparent),
+    transparent 65%
+  );
+  opacity: 0.55;
+  will-change: transform;
+}
+.grain {
+  mix-blend-mode: overlay;
+  opacity: 0.14;
+}
+.ghost {
+  font:
+    800 clamp(56px, 13vw, 190px)/1 Syne,
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--a) 55%, transparent);
+  mix-blend-mode: normal;
+}
+.logo {
+  font:
+    800 22px Syne,
+    sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.logo small {
+  font:
+    400 13px Figtree,
+    sans-serif;
+  color: var(--mut);
+}
+.tag {
+  border: 1px solid color-mix(in srgb, var(--a) 60%, transparent);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--a) 12%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+  transform: none;
+  color: var(--fg, #eef3ee);
+  font:
+    500 13px/1.25 Figtree,
+    sans-serif;
+  padding: 8px 14px;
+}
+.mode {
+  border: 1px solid color-mix(in srgb, var(--a) 60%, transparent);
+  background: color-mix(in srgb, var(--a) 12%, transparent);
+  color: #eef3ee;
+  box-shadow: none;
+  font:
+    500 13px Figtree,
+    sans-serif;
+  backdrop-filter: blur(8px);
+}
+.mode:hover {
+  transform: none;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--a) 28%, transparent);
+}
+.ground {
+  border-top: 2px solid color-mix(in srgb, var(--a) 55%, transparent);
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 8px,
+    color-mix(in srgb, var(--a) 22%, transparent) 8px 10px
+  );
+}
+.tilt {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.6),
+    0 0 40px -10px color-mix(in srgb, var(--c) 50%, transparent);
+}
+.tilt::before {
+  display: none;
+}
+.card h3 {
+  font:
+    800 21px Syne,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.vis {
+  border: 0;
+  border-radius: 20px;
+  background: #04100f;
+}
+.vis::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    var(--c),
+    #04100f 25%,
+    color-mix(in srgb, var(--c) 40%, #fff) 50%,
+    #04100f 75%,
+    var(--c)
+  );
+  animation: spin 9s linear infinite;
+  filter: blur(18px);
+}
+.vis::after {
+  mix-blend-mode: normal;
+  opacity: 1;
+  background: repeating-radial-gradient(
+    circle at 70% 35%,
+    transparent 0 16px,
+    rgba(4, 16, 15, 0.55) 17px 19px
+  );
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sh {
+  display: none;
+}
+.tags span {
+  border: 1.5px solid #eef3ee;
+  background: transparent;
+  color: #eef3ee;
+  font:
+    500 12px Figtree,
+    sans-serif;
+}
+.card p {
+  color: var(--mut);
+  font:
+    400 14px/1.4 Figtree,
+    sans-serif;
+}
+.knight svg {
+  filter: drop-shadow(0 0 1.5px #eef3ee)
+    drop-shadow(0 0 10px color-mix(in srgb, var(--a) 50%, transparent));
+}
+.knight [fill='#15171c'] {
+  fill: #030b0e;
+}
+.knight [stroke='#15171c'] {
+  stroke: #030b0e;
+}
+.say {
+  background: var(--card);
+  color: #eef3ee;
+  border: 1px solid color-mix(in srgb, var(--a) 60%, transparent);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  font:
+    500 15px/1.25 Figtree,
+    sans-serif;
+}
+.say::after {
+  background: var(--card);
+  border-right: 1px solid color-mix(in srgb, var(--a) 60%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--a) 60%, transparent);
+}
+#cta {
+  background: var(--a);
+  color: #06151a;
+  border: 0;
+  box-shadow: none;
+  font:
+    800 15px Syne,
+    sans-serif;
+  padding: 11px 26px;
+}
+#cta:hover {
+  transform: scale(1.06);
+  box-shadow: none;
+}
+.dots {
+  padding: 9px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+.dots button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.28);
+}
+.dots button.on {
+  background: var(--a);
+}
+button:focus-visible,
+a:focus-visible {
+  outline-color: #eef3ee;
+}
+.combo::before {
+  mix-blend-mode: normal;
+  opacity: 0.88;
+}
+.wtxt {
+  font:
+    800 clamp(64px, 17vw, 180px)/1 Syne,
+    sans-serif;
+}

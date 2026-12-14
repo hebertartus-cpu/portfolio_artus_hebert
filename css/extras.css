@@ -1,0 +1,100 @@
+/* Bouton FR / EN, compteur de visites et ajustements d'en-tête */
+:root {
+  --vb: 0px;
+}
+header {
+  top: calc(env(safe-area-inset-top, 0px) + var(--vb));
+}
+.thm,
+.burger {
+  top: calc(env(safe-area-inset-top, 0px) + 10px + var(--vb));
+}
+.lang {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px + var(--vb));
+  right: calc(clamp(14px, 4vw, 44px) + 52px);
+  z-index: 19;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--a) 60%, transparent);
+  background: rgba(13, 36, 41, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #eef3ee;
+  font:
+    800 13px Syne,
+    sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background 0.25s,
+    color 0.25s;
+}
+.lang:hover,
+.lang:focus-visible {
+  background: var(--a);
+  color: #06151a;
+  transform: translateY(-2px) rotate(-6deg);
+}
+@media (max-width: 720px) {
+  .lang {
+    right: 118px;
+  }
+}
+.vbar {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--a) 28%, transparent);
+  background: color-mix(in srgb, var(--bg0, #06151a) 78%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #cfdcdc;
+  font:
+    600 12px/1 Figtree,
+    sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.vbar[hidden] {
+  display: none;
+}
+.vbar i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ddc84;
+  animation: cping 2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vbar i {
+    animation: none;
+  }
+}
+/* La barre de visites décale l'en-tête : on décale aussi le haut de chaque page */
+.view {
+  border-top: var(--vb, 0px) solid transparent;
+}
+@media (max-width: 820px) {
+  #v-accueil {
+    padding-top: calc(96px + var(--vb, 0px));
+  }
+}
+#mode {
+  top: calc(env(safe-area-inset-top, 0px) + 70px + var(--vb, 0px));
+}

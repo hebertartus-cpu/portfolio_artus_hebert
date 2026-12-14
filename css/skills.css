@@ -1,0 +1,373 @@
+/* Compétences en orbes et passions en panneaux */
+/* compétences en orbes, passions en panneaux */
+.say {
+  display: none !important;
+}
+.orbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px 22px;
+  max-width: 1040px;
+}
+.orb {
+  width: 112px;
+  text-align: center;
+}
+.disc {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 28%,
+      color-mix(in srgb, var(--a) 18%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--card) 70%, transparent);
+  animation: fl 6s ease-in-out infinite;
+  animation-delay: calc(var(--n) * -0.8s);
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.orb:hover .disc {
+  transform: scale(1.1);
+}
+@keyframes fl {
+  50% {
+    translate: 0 -6px;
+  }
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.ring circle {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ring .trk {
+  stroke: rgba(128, 128, 128, 0.25);
+}
+.ring .arc {
+  stroke: var(--a);
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 1.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition-delay: calc(var(--n) * 60ms + 300ms);
+  filter: drop-shadow(0 0 5px var(--a));
+}
+.view.in .ring .arc {
+  stroke-dasharray: var(--v) 100;
+}
+.ico {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+}
+.ico.mg {
+  display: grid;
+  place-items: center;
+  font:
+    800 18px Syne,
+    sans-serif;
+}
+.orb b {
+  display: block;
+  font:
+    800 var(--t-s) Syne,
+    sans-serif;
+}
+.orb small {
+  display: block;
+  margin-top: 2px;
+  color: var(--mut);
+  font:
+    600 var(--t-xs) Figtree,
+    sans-serif;
+}
+.pans {
+  display: flex;
+  gap: 14px;
+  height: min(460px, 64vh);
+  max-width: 1100px;
+}
+.pan {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--a) 40%, transparent);
+  border-radius: 36px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    flex 0.7s cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 0.5s;
+}
+.pan.on {
+  flex: 2.7;
+  box-shadow: 0 30px 70px -26px color-mix(in srgb, var(--a) 75%, transparent);
+}
+.pan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--a) 9%, transparent) 14px 15px
+    ),
+    radial-gradient(
+      70% 60% at 85% 10%,
+      color-mix(in srgb, var(--a) 28%, transparent),
+      transparent 70%
+    );
+}
+.pan .art {
+  position: absolute;
+  right: -6%;
+  top: -4%;
+  width: 76%;
+  color: var(--a);
+  opacity: 0.28;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.6s;
+}
+.pan.on .art {
+  opacity: 0.5;
+  transform: scale(1.08) rotate(-6deg);
+}
+.pan .inner {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.pan .pn {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  font:
+    800 var(--t-m) Syne,
+    sans-serif;
+  color: var(--a);
+}
+.pan h3 {
+  margin: 0;
+  font:
+    800 clamp(26px, 3.4vw, 40px)/1.05 Syne,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.pan .tv {
+  position: absolute;
+  left: 26px;
+  bottom: 26px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  transition: opacity 0.35s;
+}
+.pan .th {
+  opacity: 0;
+  transition: opacity 0.5s 0.2s;
+}
+.pan p {
+  max-width: 380px;
+  margin: 12px 0 14px;
+  color: var(--mut);
+  font-size: var(--t-s);
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s 0.25s,
+    transform 0.5s 0.25s;
+}
+.pan .go {
+  font:
+    700 var(--t-s) Figtree,
+    sans-serif;
+  font-style: normal;
+  color: var(--a);
+  opacity: 0;
+  transition: opacity 0.5s 0.3s;
+}
+.pan.on .th,
+.pan.on p,
+.pan.on .go {
+  opacity: 1;
+  transform: none;
+}
+.pan.on .tv {
+  opacity: 0;
+}
+.rows {
+  max-width: 900px;
+}
+.rowd {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.rowd .n {
+  min-width: 1.6em;
+  font:
+    800 clamp(34px, 6vw, 56px)/1 Syne,
+    sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--a);
+}
+.rowd .tx b {
+  display: block;
+  font:
+    800 var(--t-h3) Syne,
+    sans-serif;
+}
+.rowd .tx span {
+  color: var(--mut);
+  font-size: var(--t-s);
+}
+.rowd .rkl {
+  margin-left: auto;
+  text-align: right;
+  font:
+    800 var(--t-h3) Syne,
+    sans-serif;
+  color: var(--a);
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 6vw, 70px);
+}
+.stat {
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--a);
+}
+.stat > span {
+  color: var(--mut);
+  font-size: var(--t-s);
+}
+.term {
+  margin: 0 0 18px;
+  font:
+    500 clamp(18px, 3vw, 28px) 'Share Tech Mono',
+    ui-monospace,
+    monospace;
+  color: var(--a);
+}
+.term::after {
+  content: '_';
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+:root[data-theme='aube'] .pan {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(31, 42, 68, 0.14);
+  box-shadow: 0 12px 28px -14px rgba(31, 42, 68, 0.4);
+}
+:root[data-theme='aube'] .ring .trk {
+  stroke: rgba(31, 42, 68, 0.15);
+}
+:root[data-theme='matrix'] .pan {
+  border-radius: 8px;
+}
+@media (max-width: 820px) {
+  .pans {
+    flex-direction: column;
+    height: auto;
+  }
+  .pan,
+  .pan.on {
+    flex: none;
+    min-height: 190px;
+  }
+  .pan .tv {
+    display: none;
+  }
+  .pan .th,
+  .pan p,
+  .pan .go {
+    opacity: 1;
+    transform: none;
+  }
+  .pan .art {
+    width: 55%;
+  }
+}
+@media (max-width: 720px) {
+  .orbs {
+    gap: 18px 6px;
+  }
+  .orb {
+    width: 30%;
+    min-width: 92px;
+  }
+  .disc {
+    width: 84px;
+    height: 84px;
+  }
+  .ico {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+  }
+}
+.pd .back {
+  position: sticky;
+  top: 12px;
+  z-index: 5;
+}
+
+/* Section Compétences centrée */
+#v-competences {
+  align-items: center;
+  text-align: center;
+}
+#v-competences .lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+#v-competences #sgrid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#v-competences .orbs {
+  justify-content: center;
+}
+
+/* Monogrammes centrés quelle que soit leur largeur (KMP, MCD, UML, MVC…) */
+.ico.mg {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  line-height: 1;
+  text-align: center;
+}

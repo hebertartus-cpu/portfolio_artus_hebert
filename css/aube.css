@@ -1,0 +1,60 @@
+/* Finitions du thème Aube (chargé en dernier) */
+:root[data-theme='aube'] .card .num {
+  color: #fff;
+}
+:root[data-theme='aube'] .nav a.on {
+  color: #fff;
+}
+:root[data-theme='aube'] :is(.cicon, .pj-link i, .ptog button[aria-pressed='true']) {
+  color: #fff;
+}
+:root[data-theme='aube'] .cchip:hover,
+:root[data-theme='aube'] .cchip:focus-visible {
+  background: var(--a);
+  color: #fff;
+}
+:root[data-theme='aube'] .lang {
+  background: rgba(255, 255, 255, 0.88);
+  color: #1f2a44;
+  border-color: rgba(31, 42, 68, 0.14);
+}
+:root[data-theme='aube'] .lang:hover,
+:root[data-theme='aube'] .lang:focus-visible {
+  background: var(--a);
+  color: #fff;
+}
+:root[data-theme='aube'] .vbar {
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(31, 42, 68, 0.1);
+  color: #4a5470;
+}
+:root[data-theme='aube'] .name {
+  text-shadow: none;
+}
+:root[data-theme='aube'] .orb b {
+  color: #1f2a44;
+}
+:root[data-theme='aube'] .disc {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 26px -14px rgba(31, 42, 68, 0.4);
+}
+:root[data-theme='aube'] .pj-list li,
+:root[data-theme='aube'] .pj-tw {
+  background: rgba(255, 255, 255, 0.78);
+}
+:root[data-theme='aube'] .pj-hero {
+  background: #fff;
+}
+:root[data-theme='aube'] .pd {
+  background: color-mix(in srgb, #f3eee8 94%, transparent);
+}
+:root[data-theme='aube'] .pj .back,
+:root[data-theme='aube'] .back {
+  background: rgba(255, 255, 255, 0.9);
+}
+:root[data-theme='aube'] .term {
+  color: #1f2a44;
+}
+:root[data-theme='aube'] .tilt {
+  background: #fffdfa;
+}

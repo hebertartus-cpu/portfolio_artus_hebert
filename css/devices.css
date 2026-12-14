@@ -1,0 +1,297 @@
+/* Adaptations aux appareils : petits téléphones, paysage, tablettes, portables et grands écrans */
+
+/* Largeur de lecture des fiches projets (s'agrandit sur grand écran) */
+.pj :is(.lead, .pj-list, .pj-run, .pj-p, .pj-note, .pj-link, .pj-hero, .pj-team) {
+  max-width: var(--pjw, 720px);
+}
+.pj .pj-tw {
+  max-width: calc(var(--pjw, 720px) * 1.25);
+}
+
+/* Téléphones et tablettes en portrait : la légende de la photo ne doit pas toucher le texte */
+@media (max-width: 820px) {
+  #v-accueil > .frame {
+    order: 1;
+    margin: 30px auto 46px;
+  }
+}
+
+/* Petits téléphones */
+@media (max-width: 480px) {
+  .pj-link {
+    gap: 12px;
+    padding: 16px;
+  }
+  .pj-link small {
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+  }
+  .pj-link i {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .cform {
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+  .chead b {
+    font-size: 21px;
+  }
+  .soc {
+    padding: 15px 16px;
+  }
+  .soc b {
+    font-size: 17px;
+  }
+  .cchips {
+    gap: 8px;
+  }
+  .cchip {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .pj-table th,
+  .pj-table td {
+    padding: 9px 11px;
+  }
+  .pj-nav {
+    flex-direction: column;
+  }
+  .pj-nav .mode {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 340px) {
+  .cavail {
+    font-size: 12.5px;
+  }
+  .orb {
+    min-width: 84px;
+  }
+  .disc {
+    width: 76px;
+    height: 76px;
+  }
+  .pj .h2 {
+    font-size: clamp(28px, 11vw, 40px);
+  }
+}
+
+/* Téléphone en paysage (écran bas) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .view {
+    min-height: auto;
+  }
+  .cform,
+  .cgrid {
+    margin-top: 0;
+  }
+  .pd {
+    padding-top: 64px;
+  }
+}
+
+/* Portables et écrans larges : contenu centré */
+@media (min-width: 1400px) {
+  #v-contact,
+  #v-passions {
+    align-items: center;
+  }
+  #v-contact .h2,
+  #v-contact .cgrid,
+  #v-passions .h2,
+  #v-passions .pans {
+    width: 100%;
+    max-width: 1240px;
+  }
+  .pj {
+    padding-left: max(clamp(18px, 6vw, 80px), calc((100% - 1250px) / 2));
+    padding-right: max(clamp(18px, 6vw, 80px), calc((100% - 1250px) / 2));
+  }
+}
+
+/* Grands écrans (Full HD et plus) : tout grandit */
+@media (min-width: 1700px) {
+  :root {
+    --t-xs: 14px;
+    --t-s: 16px;
+    --t-m: 19px;
+    --t-l: clamp(20px, 1.15vw, 26px);
+    --t-h3: 24px;
+    --t-h2: clamp(64px, 3.8vw, 100px);
+    --t-h1: clamp(150px, 8.6vw, 250px);
+    --t-role: clamp(30px, 1.8vw, 46px);
+    --pjw: clamp(760px, 44vw, 1000px);
+  }
+  .frame {
+    max-width: 480px;
+  }
+  .orbs {
+    max-width: 1500px;
+    gap: 34px 30px;
+  }
+  .orb {
+    width: 140px;
+  }
+  .disc {
+    width: 116px;
+    height: 116px;
+  }
+  .ico {
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+  }
+  .ico.mg {
+    font-size: 22px;
+  }
+  #v-contact .h2,
+  #v-contact .cgrid,
+  #v-passions .h2,
+  #v-passions .pans {
+    max-width: 1500px;
+  }
+  .pans {
+    height: min(620px, 64vh);
+  }
+  .cinfo .lead {
+    max-width: 600px;
+  }
+  .cfield input,
+  .cfield textarea {
+    font-size: 19px;
+    padding-top: 17px;
+    padding-bottom: 17px;
+  }
+  .cform label {
+    font-size: 14px;
+  }
+  .chead b {
+    font-size: 30px;
+  }
+  .chead small {
+    font-size: 16px;
+  }
+  .cstat {
+    font-size: 16px;
+  }
+  .soc b {
+    font-size: 22px;
+  }
+  .soc small {
+    font-size: 16px;
+  }
+  .cavail {
+    font-size: 16px;
+  }
+  .cchip {
+    font-size: 16px;
+    padding: 11px 20px;
+  }
+  .pj-list li {
+    font-size: 20px;
+  }
+  .pj-table {
+    font-size: 18px;
+  }
+  .pj-run {
+    font-size: 19px;
+  }
+  .pj-link b {
+    font-size: 22px;
+  }
+  .pj-p,
+  .pj-team {
+    font-size: 19px;
+  }
+}
+@media (min-width: 2200px) {
+  :root {
+    --t-xs: 16px;
+    --t-s: 18px;
+    --t-m: 22px;
+    --t-l: clamp(24px, 1.1vw, 32px);
+    --t-h3: 28px;
+    --t-h2: clamp(90px, 3.6vw, 130px);
+    --t-h1: clamp(220px, 8.4vw, 320px);
+    --t-role: clamp(40px, 1.8vw, 56px);
+    --pjw: clamp(1000px, 40vw, 1250px);
+  }
+  .frame {
+    max-width: 620px;
+  }
+  .orbs {
+    max-width: 1900px;
+    gap: 42px 36px;
+  }
+  .orb {
+    width: 172px;
+  }
+  .disc {
+    width: 144px;
+    height: 144px;
+  }
+  .ico {
+    width: 58px;
+    height: 58px;
+    margin: -29px 0 0 -29px;
+  }
+  .ico.mg {
+    font-size: 28px;
+  }
+  #v-contact .h2,
+  #v-contact .cgrid,
+  #v-passions .h2,
+  #v-passions .pans {
+    max-width: 1900px;
+  }
+  .pans {
+    height: min(760px, 64vh);
+  }
+  .cinfo .lead {
+    max-width: 760px;
+  }
+  .cfield input,
+  .cfield textarea {
+    font-size: 23px;
+  }
+  .chead b {
+    font-size: 38px;
+  }
+  .soc b {
+    font-size: 28px;
+  }
+  .soc small {
+    font-size: 20px;
+  }
+  .cavail,
+  .cchip {
+    font-size: 20px;
+  }
+  .pj {
+    padding-left: max(80px, calc((100% - 1600px) / 2));
+    padding-right: max(80px, calc((100% - 1600px) / 2));
+  }
+  .pj-list li {
+    font-size: 24px;
+  }
+  .pj-table {
+    font-size: 22px;
+  }
+  .pj-run {
+    font-size: 23px;
+  }
+  .pj-link b {
+    font-size: 28px;
+  }
+  .pj-p,
+  .pj-team {
+    font-size: 23px;
+  }
+}
+/* Air entre le titre des passions et les panneaux */
+#v-passions .h2 {
+  margin-bottom: clamp(14px, 2vw, 30px);
+}

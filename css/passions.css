@@ -1,0 +1,125 @@
+/* Passions */
+/* passions */
+.tile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.tile .go {
+  display: inline-block;
+  margin-top: 14px;
+  font:
+    700 var(--t-s) Figtree,
+    sans-serif;
+  font-style: normal;
+  color: var(--a);
+}
+.pd {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--bg0, #06151a) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 84px clamp(18px, 6vw, 80px) 60px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(30px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.pd.on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.pd .back {
+  margin: 0 0 22px;
+}
+.pd:not(.on) .rv {
+  opacity: 0;
+}
+.pd.on .rv {
+  animation: rvin 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.sub {
+  margin: 26px 0 12px;
+  font:
+    800 var(--t-h3) Syne,
+    sans-serif;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  max-width: 1000px;
+}
+.ach {
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--a) 45%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+}
+.ach b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: Syne, sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.ach span {
+  color: var(--mut);
+  line-height: 1.45;
+}
+.rk2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.em {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin: 6px 8px;
+  transform: rotate(45deg);
+  border-radius: 8px;
+}
+.em.gc {
+  background: linear-gradient(135deg, #ff6a5a, #8d1226);
+  box-shadow: inset 0 0 0 3px #f7d08a;
+}
+.em.dia {
+  background: linear-gradient(135deg, #9bf0ff, #2b7fd6);
+}
+.em.sil {
+  background: linear-gradient(135deg, #f1f5f7, #8a979f);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chips span {
+  padding: 3px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.big {
+  font:
+    800 clamp(44px, 8vw, 76px)/1 Syne,
+    sans-serif;
+  color: var(--a);
+  margin-top: 6px;
+}
+.big em {
+  font-style: normal;
+}
