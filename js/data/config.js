@@ -35,4 +35,5 @@ const PHOTOS = [
   'assets/img/me/photo-1.webp',
   'assets/img/me/photo-2.webp',
   'assets/img/me/photo-3.webp',
+  'assets/img/me/photo-4.webp',
 ];
