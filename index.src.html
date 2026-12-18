@@ -5,7 +5,13 @@
     <script>
       (function () {
         var h = location.hash.slice(1);
-        if (!h || h === 'accueil') document.documentElement.classList.add('pre-intro', 'noscroll');
+        var lite = false;
+        try {
+          var s = localStorage.getItem('lite');
+          lite = s === '1' || (s === null && navigator.connection && navigator.connection.saveData);
+        } catch (e) {}
+        if (lite) document.documentElement.classList.add('lite');
+        else if (!h || h === 'accueil') document.documentElement.classList.add('pre-intro', 'noscroll');
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -68,6 +74,7 @@
     <link rel="stylesheet" href="css/extras.css" />
     <link rel="stylesheet" href="css/aube.css" />
     <link rel="stylesheet" href="css/fixes.css" />
+    <link rel="stylesheet" href="css/lite.css" />
   </head>
   <body class="simple" data-view="accueil">
     <div class="vbar" id="vbar" hidden><i aria-hidden="true"></i><span id="vcount"></span></div>
@@ -91,6 +98,20 @@
       </button>
       <button class="lang" id="lang" type="button" aria-label="Switch the site to English">
         EN
+      </button>
+      <button
+        class="lang lite-btn"
+        id="lite"
+        type="button"
+        aria-pressed="false"
+        aria-label="Mode léger : fond statique et animations réduites pour les PC peu puissants"
+        data-en-aria-label="Low detail mode: static background and fewer animations for slower computers"
+        title="Mode léger"
+        data-en-title="Low detail mode"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2 4 14h6l-1 8 9-12h-6z" />
+        </svg>
       </button>
       <div class="thm" id="thm">
         <button
@@ -466,6 +487,7 @@
         Essaie de cliquer sur un chiffre.
       </p>
       <button class="mode skip" id="skip" data-en="Skip intro">Passer l’intro</button>
+      <button class="mode skip" id="liteIntro" type="button" data-en="Slow PC? Low detail mode">PC lent ? Mode léger</button>
     </div>
     <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Citation" hidden>
       <div class="pcard">
@@ -529,6 +551,7 @@
     <script src="js/visits.js"></script>
     <script src="js/legal.js"></script>
     <script src="js/project-detail.js"></script>
+    <script src="js/lite.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

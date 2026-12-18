@@ -1,0 +1,42 @@
+/* Mode léger : fond uni, aucun effet coûteux, animations réduites à leur état final */
+.lite-btn {
+  right: calc(clamp(14px, 4vw, 44px) + 104px);
+}
+.lite-btn[aria-pressed='true'] {
+  background: var(--a);
+  color: #06151a;
+}
+@media (max-width: 720px) {
+  .lite-btn {
+    right: 170px;
+  }
+}
+#liteIntro {
+  bottom: 76px;
+}
+
+html.lite .aurora,
+html.lite .grain,
+html.lite .glow,
+html.lite #ht {
+  display: none !important;
+}
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  will-change: auto !important;
+}
+html.lite #mq {
+  animation: none !important;
+  transform: none !important;
+}

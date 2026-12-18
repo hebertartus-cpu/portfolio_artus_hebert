@@ -124,7 +124,7 @@ function boot() {
   addEventListener('resize', moveInd);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
   addEventListener('pointermove', e => {
-    if (view !== 'accueil' || !introDone) return;
+    if (LITE || view !== 'accueil' || !introDone) return;
     document.querySelectorAll('#name span').forEach(x => {
       const r = x.getBoundingClientRect(),
         d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)),
@@ -134,13 +134,13 @@ function boot() {
     });
   });
   setInterval(() => {
-    if (view === 'accueil' && introDone) {
+    if (view === 'accueil' && introDone && !LITE) {
       ri++;
       setRole();
     }
   }, 2800);
   setInterval(() => {
-    if (view === 'accueil' && introDone) {
+    if (view === 'accueil' && introDone && !LITE) {
       hi = (hi + 1) % P.length;
       setAcc(P[hi].a);
     }
@@ -173,7 +173,7 @@ function boot() {
     applyLang();
   };
   if (LANG === 'en') applyLang();
-  if (st === 'accueil') {
+  if (st === 'accueil' && !LITE) {
     setAcc(P[0].a);
     startIntro();
   } else {
@@ -182,7 +182,8 @@ function boot() {
     if (st === 'projets') {
       layout();
       accent(1);
-    } else setAcc(ACC[st]);
+    } else if (st === 'accueil') setAcc(P[0].a);
+    else setAcc(ACC[st]);
     enter(st);
   }
 }

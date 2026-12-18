@@ -12,12 +12,12 @@ function setAcc(c) {
   tgtA = hex(c);
   rt = performance.now();
 }
-function toast(t) {
+function toast(t, ms) {
   const e = $('toast');
   e.textContent = t;
   e.classList.add('on');
   clearTimeout(e._t);
-  e._t = setTimeout(() => e.classList.remove('on'), 2200);
+  e._t = setTimeout(() => e.classList.remove('on'), ms || 2200);
 }
 function typeIn(el, txt, sp) {
   const my = (el._k = (el._k || 0) + 1);

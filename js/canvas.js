@@ -13,15 +13,21 @@ function size() {
   }
 }
 function frame(now) {
+  liteWatch(now);
   tickCombo(now);
   for (let i = 0; i < 3; i++) colA[i] += (tgtA[i] - colA[i]) * 0.08;
+  // Mode léger : rien à dessiner tant qu'il n'y a ni trait de coupe ni éclats
+  if (LITE && !trail.length && !slit && !bits.length) {
+    requestAnimationFrame(frame);
+    return;
+  }
   const c = colA.map(Math.round).join(','),
     S = 26,
     ox = cx,
     oy = gy - ch / 2;
   hx.clearRect(0, 0, W, H);
-  if (theme !== 'cosmic') drawBg(now, c);
-  for (let i = 0; i < (theme === 'cosmic' ? net.length : 0); i++) {
+  if (!LITE && theme !== 'cosmic') drawBg(now, c);
+  for (let i = 0; i < (theme === 'cosmic' && !LITE ? net.length : 0); i++) {
     const p = net[i],
       dx = p.x - mouse.x,
       dy = p.y - mouse.y,
@@ -153,7 +159,7 @@ addEventListener('pointermove', e => {
   }
   const nx = e.clientX / innerWidth - 0.5,
     ny = e.clientY / innerHeight - 0.5;
-  $('ghost').style.transform = `translate(${-nx * 36}px,calc(-50% + ${-ny * 20}px)) rotate(-3deg)`;
+  if (!LITE) $('ghost').style.transform = `translate(${-nx * 36}px,calc(-50% + ${-ny * 20}px)) rotate(-3deg)`;
 });
 addEventListener('pointerup', e => {
   if (!drag) return;
@@ -206,5 +212,6 @@ const lowEnd =
   r: Math.random() * 2 + 0.8,
 }));
 addEventListener('pointermove', e => {
+  if (LITE) return;
   $('glow').style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
 });

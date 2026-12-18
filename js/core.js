@@ -68,7 +68,7 @@ let simple = true,
   slit = null,
   bits = [],
   sayT = 0;
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
+let calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
   mouse = { x: -999, y: -999 };
 const rnd = s => {
   const x = Math.sin(s * 127.1) * 43758.5;
